@@ -86,7 +86,6 @@ class _AddParticipantScreenState extends State<AddParticipantScreen> {
               : 'Adicionar Participante',
           style: Theme.of(context).textTheme.titleLarge,
         ),
-        elevation: 4,
         shadowColor: Colors.deepPurple,
       ),
       body: Padding(

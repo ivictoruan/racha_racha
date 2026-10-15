@@ -85,7 +85,6 @@ class _AddItemScreenState extends State<AddItemScreen> {
           widget.index == null ? 'Adicionar Item' : 'Editar Item',
           style: Theme.of(context).textTheme.titleLarge,
         ),
-        elevation: 4,
         shadowColor: Colors.deepPurple,
       ),
       body: Padding(
