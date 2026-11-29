@@ -1,0 +1,12 @@
+{
+  "folders": [
+    {
+      "name": "client_mobile (mobile/flutter)",
+      "path": "."
+    },
+    {
+      "name": "server (web/python)",
+      "path": "../../../web/python/racha_racha_api"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 name: racha_racha
 description: Com o Racha Racha, você pode dividir facilmente as contas entre amigos e garantir que cada um pague exatamente o que consumiu!
 
-version: 1.0.135+9
+version: 1.0.136+10
 
 environment:
   sdk: ">=3.3.4 <4.0.0"
@@ -30,6 +30,8 @@ dependencies:
   sqflite: ^2.4.1
   path: ^1.9.0
   flutter_speed_dial: ^7.0.0
+  http: ^1.6.0
+  image_picker: ^1.2.2
 
 flutter_native_splash:
   color: "#FFFFFF"

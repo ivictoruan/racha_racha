@@ -11,6 +11,7 @@ import '../../shared/constants/space_constants.dart';
 import '../../shared/ui/extentions/monetary_extentions.dart';
 import '../add_item/add_item_screen.dart';
 import '../add_participant_screen.dart';
+import '../import_receipt/import_receipt_screen.dart';
 import 'widget/initial_participants_popup_widget.dart';
 import 'widget/item_list_widget.dart';
 import 'widget/participant_list_widget.dart';
@@ -42,9 +43,65 @@ class _SplitScreenState extends State<SplitScreen> {
         final result = await InitialParticipantsPopupWidget.show(context);
         if (result != true && controller.participants.isEmpty && mounted) {
           Navigator.of(context).pop(false);
+        } else if (result == true && mounted) {
+          await _showInitialItemOptions();
         }
       }
     });
+  }
+
+  Future<void> _showInitialItemOptions() async {
+    final action = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Como deseja adicionar os itens?'),
+        content: const Text(
+          'Você pode preencher os itens manualmente ou enviar uma foto do cupom fiscal.',
+        ),
+        actions: [
+          OutlinedButton.icon(
+            onPressed: () => Navigator.pop(context, 'manual'),
+            icon: const Icon(Icons.add_shopping_cart),
+            label: const Text('Manualmente'),
+          ),
+          FilledButton.icon(
+            onPressed: () => Navigator.pop(context, 'receipt'),
+            icon: const Icon(Icons.receipt_long_outlined),
+            label: const Text('Foto do cupom'),
+          ),
+        ],
+      ),
+    );
+
+    if (!mounted) return;
+
+    if (action == 'manual') {
+      _addItemManually();
+    } else if (action == 'receipt') {
+      await _importReceipt();
+    }
+  }
+
+  void _addItemManually() {
+    if (context.read<SplitScreenController>().participants.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content:
+              Text('Adicione pelo menos um participante para adicionar itens!'),
+        ),
+      );
+      return;
+    }
+
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ChangeNotifierProvider.value(
+          value: context.read<SplitScreenController>(),
+          child: const AddItemScreen(),
+        ),
+      ),
+    );
   }
 
   Future<bool> _saveAndNotify() async {
@@ -142,6 +199,30 @@ class _SplitScreenState extends State<SplitScreen> {
     );
   }
 
+  Future<void> _importReceipt() async {
+    final controller = context.read<SplitScreenController>();
+    if (controller.participants.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Adicione pelo menos um participante primeiro.'),
+        ),
+      );
+      return;
+    }
+
+    final imported = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => ImportReceiptScreen(controller: controller),
+      ),
+    );
+
+    if (imported == true && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Itens adicionados à divisão.')),
+      );
+    }
+  }
+
   bool checkIfMustSave() {
     final controller = context.watch<SplitScreenController>();
     if (controller.participants.isEmpty || controller.items.isEmpty) {
@@ -172,10 +253,8 @@ class _SplitScreenState extends State<SplitScreen> {
             icon: const Icon(Icons.arrow_back_ios_new, size: 20),
             onPressed: _handleBack,
           ),
-          title: Text(
-            widget.check != null ? "Editar Divisão" : "Nova Divisão",
-            style: Theme.of(context).textTheme.titleLarge
-          ),
+          title: Text(widget.check != null ? "Editar Divisão" : "Nova Divisão",
+              style: Theme.of(context).textTheme.titleLarge),
           actions: [
             if (canShare()) ...{
               IconButton(
@@ -302,31 +381,16 @@ class _SplitScreenState extends State<SplitScreen> {
                 color: Colors.deepPurple,
               ),
               label: 'Adicionar Item',
-              onTap: () {
-                if (context
-                    .read<SplitScreenController>()
-                    .participants
-                    .isEmpty) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        'Adicione pelo menos um participante para adicionar itens!',
-                        style: Theme.of(context).textTheme.titleLarge,
-                      ),
-                    ),
-                  );
-                  return;
-                }
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => ChangeNotifierProvider.value(
-                      value: context.read<SplitScreenController>(),
-                      child: const AddItemScreen(),
-                    ),
-                  ),
-                );
-              },
+              onTap: _addItemManually,
+            ),
+            SpeedDialChild(
+              labelStyle: const TextStyle(fontSize: 18),
+              child: const Icon(
+                Icons.receipt_long_outlined,
+                color: Colors.deepPurple,
+              ),
+              label: 'Importar cupom',
+              onTap: _importReceipt,
             ),
           ],
         ),
