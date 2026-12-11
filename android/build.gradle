@@ -13,6 +13,20 @@ subprojects {
     project.evaluationDependsOn(':app')
 }
 
+subprojects {
+    if (project.name != 'app') {
+        project.afterEvaluate { p ->
+            if (p.plugins.hasPlugin("com.android.library")) {
+                def currentSdk = p.android.compileSdkVersion
+                def sdkNum = currentSdk ? (currentSdk.replaceFirst("android-", "").isInteger() ? currentSdk.replaceFirst("android-", "").toInteger() : 0) : 0
+                if (sdkNum < 36) {
+                    p.android.compileSdkVersion 36
+                }
+            }
+        }
+    }
+}
+
 tasks.register("clean", Delete) {
     delete rootProject.buildDir
 }
