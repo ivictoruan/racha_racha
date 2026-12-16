@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:provider/provider.dart';
 
+import '../../../domain/ads/usercases/init_ads_instance.dart';
 import '../../../infra/services/cache/cache_service.dart';
 import '../../shared/constants/cache_keys.dart';
 import '../../shared/routes/app_route_manager.dart';
@@ -80,6 +81,7 @@ class _FirstScreenState extends State<FirstScreen> {
     super.initState();
 
     _initializeUserSession();
+    _initAdMob();
   }
 
   @override
@@ -88,4 +90,6 @@ class _FirstScreenState extends State<FirstScreen> {
           child: CircularProgressIndicator(),
         ),
       );
+
+  Future<void> _initAdMob() async => context.read<InitAdsInstance>().call();
 }

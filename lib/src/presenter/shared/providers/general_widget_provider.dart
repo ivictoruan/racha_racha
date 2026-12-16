@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../domain/ads/usercases/init_ads_instance.dart';
+import '../../../domain/ads/usercases/open_ad.dart';
 import '../../../domain/check/repositories/check_repository.dart';
 import '../../../domain/check/services/check_sharing_service.dart';
 import '../../../domain/check/usecases/create_check.dart';
@@ -26,6 +28,12 @@ class GeneralWidgetProvider extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MultiProvider(
         providers: [
+          Provider<InitAdsInstance>(
+            create: (_) => InitGoogleAdMobImpl(),
+          ),
+          Provider<ShowAd>(
+            create: (_) => ShowGoogleAdMobAd(),
+          ),
           Provider<CacheService>(
             create: (_) => SharedPreferencesCacheService(),
           ),

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_speed_dial/flutter_speed_dial.dart';
 import 'package:provider/provider.dart';
 
+import '../../../domain/ads/usercases/open_ad.dart';
 import '../../../domain/check/entities/check.dart';
 import '../../../domain/check/usecases/share_check.dart';
 import '../../shared/controllers/split_screen_controller.dart';
@@ -41,16 +42,20 @@ class _SplitScreenState extends State<SplitScreen> {
         controller.loadCheck(widget.check!);
       } else {
         final result = await InitialParticipantsPopupWidget.show(context);
+
         if (result != true && controller.participants.isEmpty && mounted) {
           Navigator.of(context).pop(false);
         } else if (result == true && mounted) {
-          await _showInitialItemOptions();
+
+          await _openAd();
+
+          await _showCaptureManuallyOrWithPhoto();
         }
       }
     });
   }
 
-  Future<void> _showInitialItemOptions() async {
+  Future<void> _showCaptureManuallyOrWithPhoto() async {
     final action = await showDialog<String>(
       context: context,
       builder: (context) => AlertDialog(
@@ -164,8 +169,13 @@ class _SplitScreenState extends State<SplitScreen> {
     }
   }
 
+  Future<void> _openAd() async {
+    await context.read<ShowAd>().call();
+  }
+
   Future<void> saveCheck() async {
     final success = await _saveAndNotify();
+
     if (success && mounted) {
       Navigator.of(context).pop(true);
     }
