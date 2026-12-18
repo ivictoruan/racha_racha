@@ -1,12 +1,12 @@
 // This is a generated file; do not edit or check into version control.
-FLUTTER_ROOT=C:\Users\victo\fvm\versions\stable
-FLUTTER_APPLICATION_PATH=C:\Users\victo\Documents\projects\mobile\flutter\racha_racha
-FLUTTER_FRAMEWORK_SWIFT_PACKAGE_PATH=C:\Users\victo\Documents\projects\mobile\flutter\racha_racha\ios\Flutter\ephemeral\Packages\.packages\FlutterFramework
+FLUTTER_ROOT=C:\develop\flutter
+FLUTTER_APPLICATION_PATH=C:\Users\leode\Documents\Dev\racha_racha
+FLUTTER_FRAMEWORK_SWIFT_PACKAGE_PATH=C:\Users\leode\Documents\Dev\racha_racha\ios\Flutter\ephemeral\Packages\.packages\FlutterFramework
 COCOAPODS_PARALLEL_CODE_SIGN=true
 FLUTTER_TARGET=lib\main.dart
 FLUTTER_BUILD_DIR=build
-FLUTTER_BUILD_NAME=1.0.136
-FLUTTER_BUILD_NUMBER=10
+FLUTTER_BUILD_NAME=1.0.1351
+FLUTTER_BUILD_NUMBER=12
 EXCLUDED_ARCHS[sdk=iphonesimulator*]=i386
 EXCLUDED_ARCHS[sdk=iphoneos*]=armv7
 DART_OBFUSCATION=false
