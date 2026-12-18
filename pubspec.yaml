@@ -1,7 +1,7 @@
 name: racha_racha
 description: Com o Racha Racha, você pode dividir facilmente as contas entre amigos e garantir que cada um pague exatamente o que consumiu!
 
-version: 1.0.1351+11
+version: 1.0.1351+12
 
 environment:
   sdk: ">=3.3.4 <4.0.0"
